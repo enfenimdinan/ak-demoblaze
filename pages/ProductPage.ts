@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { acceptDialog } from '../utils/dialogs';
-import { Product } from "../test-data/products";
+import { Product } from '../test-data/products';
 
 export class ProductPage {
     readonly page: Page;
