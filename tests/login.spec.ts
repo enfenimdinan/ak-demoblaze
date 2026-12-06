@@ -1,6 +1,8 @@
 import { test } from '../fixtures';
 import { expect } from '@playwright/test';
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 // depends on project - sometimes we don't need a describe wrap
 // so here I'm not using test suit on purpose - playwright group test by file anyway
 test('user can log in with valid credentials', async ({ homePage, navBar, loginModal, testUser }) => {

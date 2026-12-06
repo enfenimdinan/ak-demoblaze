@@ -9,7 +9,8 @@
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:ui": "npx playwright test --ui",
-    "report": "npx playwright show-report"
+    "report": "npx playwright show-report",
+    "test:codegen": "npx playwright codegen"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
