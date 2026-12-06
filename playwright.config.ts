@@ -1,10 +1,10 @@
-import {defineConfig, devices} from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 import dotenv from 'dotenv';
 import path from 'path';
-import {STORAGE_STATE} from './utils/paths';
+import { STORAGE_STATE } from './utils/paths';
 
-dotenv.config({path: path.resolve(__dirname, '.env')});
+dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true });
 
 const GUEST_TESTS = /login\.spec\.ts/;
 
@@ -23,14 +23,14 @@ export default defineConfig({
     // I left only chromium for this demo purposes
     // split according to auth state (login - guest project, authenticated - buying
     projects: [
-        {name: 'setup', testMatch: /.*\.setup\.ts/},
-        {name: 'guest', testMatch: GUEST_TESTS, use: {...devices['Desktop Chrome']}},
+        { name: 'setup', testMatch: /.*\.setup\.ts/ },
+        { name: 'guest', testMatch: GUEST_TESTS, use: { ...devices['Desktop Chrome'] } },
         {
             name: 'authenticated',
             testIgnore: GUEST_TESTS,
             dependencies: ['setup'],
             workers: 1,
-            use: {...devices['Desktop Chrome'], storageState: STORAGE_STATE},
+            use: { ...devices['Desktop Chrome'], storageState: STORAGE_STATE },
         },
     ],
 });
