@@ -4,6 +4,8 @@
   "description": "",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"**/*.ts\"",
+    "format:check": "prettier --check \"**/*.ts\"",
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:ui": "npx playwright test --ui",
@@ -13,6 +15,7 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "dotenv": "^18.0.10",
+    "prettier": "^3.10.2",
     "typescript": "^6.0.3"
   },
   "private": true

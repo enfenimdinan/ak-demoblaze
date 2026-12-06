@@ -1,15 +1,15 @@
 import { test as base } from '@playwright/test';
-import { HomePage } from "../pages/HomePage";
-import { LoginModal } from "../pages/LoginModal";
-import { getTestUser } from "../utils/env";
-import { NavBar } from "../pages/NavBar";
+import { HomePage } from '../pages/HomePage';
+import { LoginModal } from '../pages/LoginModal';
+import { getTestUser } from '../utils/env';
+import { NavBar } from '../pages/NavBar';
 
 type Fixtures = {
-    homePage: HomePage,
-    navBar: NavBar,
+    homePage: HomePage;
+    navBar: NavBar;
     loginModal: LoginModal;
-    testUser: { username: string, password: string },
-}
+    testUser: { username: string; password: string };
+};
 
 export const test = base.extend<Fixtures>({
     homePage: async ({ page }, use) => {
@@ -26,5 +26,5 @@ export const test = base.extend<Fixtures>({
 
     testUser: async ({}, use) => {
         await use(getTestUser());
-    }
-})
+    },
+});

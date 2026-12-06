@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, Page } from '@playwright/test';
 
 export class LoginModal {
     readonly page: Page;
@@ -11,12 +11,11 @@ export class LoginModal {
     readonly usernameLabel: Locator;
     readonly passwordLabel: Locator;
 
-
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = this.page.locator('#loginusername');
-        this.passwordInput = this.page.locator('#loginpassword');
-        this.submitButton = this.page.getByRole('button', { name: 'Log in' });
+        this.usernameInput = page.locator('#loginusername');
+        this.passwordInput = page.locator('#loginpassword');
+        this.submitButton = page.getByRole('button', { name: 'Log in' });
 
         this.modalTitle = page.getByRole('heading', { name: 'Log in' });
         this.usernameLabel = page.locator('#logInModal').getByText('Username:');
