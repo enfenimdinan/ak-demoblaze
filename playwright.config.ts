@@ -2,7 +2,7 @@ import {defineConfig, devices} from '@playwright/test';
 
 import dotenv from 'dotenv';
 import path from 'path';
-import { STORAGE_STATE } from './utils/paths';
+import {STORAGE_STATE} from './utils/paths';
 
 dotenv.config({path: path.resolve(__dirname, '.env')});
 
