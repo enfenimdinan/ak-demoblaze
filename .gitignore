@@ -12,6 +12,10 @@ yarn-error.log*
 .idea/
 *.iml
 
+.env
+.env.*
+!.env.example
+
 # Playwright
 node_modules/
 /test-results/
