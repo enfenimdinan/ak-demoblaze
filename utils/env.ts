@@ -12,3 +12,11 @@ export function getTestUser() {
         password: requireEnv('CUSTOMER_PASSWORD'),
     };
 }
+
+export function getBaseUrl(): string {
+    return requireEnv('BASE_URL');
+}
+
+export function getApiUrl(): string {
+    return requireEnv('API_URL');
+}

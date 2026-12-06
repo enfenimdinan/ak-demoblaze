@@ -18,6 +18,8 @@ jobs:
       - name: Run Playwright tests
         run: npx playwright test
         env:
+          BASE_URL: https://www.demoblaze.com
+          API_URL: https://api.demoblaze.com
           CUSTOMER_USERNAME: ${{ secrets.CUSTOMER_USERNAME }}
           CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD }}
       - uses: actions/upload-artifact@v4
