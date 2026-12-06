@@ -8,7 +8,7 @@ function requireEnv(name: string): string {
 
 export function getTestUser() {
     return {
-        username: requireEnv('CUSTOMER_EMAIL'),
+        username: requireEnv('CUSTOMER_USERNAME'),
         password: requireEnv('CUSTOMER_PASSWORD'),
     };
 }
