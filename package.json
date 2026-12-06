@@ -2,13 +2,17 @@
   "name": "ak-demoblaze",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/index.js",
   "scripts": {
-    "build": "tsc"
+    "typecheck": "tsc --noEmit",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "report": "npx playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
     "typescript": "^6.0.3"
   },
   "private": true
