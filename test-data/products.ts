@@ -7,7 +7,7 @@ export type Product = {
 export enum ProductCategory {
     phones = 'Phones',
     laptops = 'Laptops',
-    monitors = 'Monitors'
+    monitors = 'Monitors',
 }
 
 export const MACBOOK_AIR: Product = {

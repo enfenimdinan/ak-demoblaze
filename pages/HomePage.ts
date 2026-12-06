@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { ProductCategory } from "../test-data/products";
+import { ProductCategory } from '../test-data/products';
 
 export class HomePage {
     readonly page: Page;
