@@ -17,3 +17,9 @@ export const MACBOOK_AIR: Product = {
     category: ProductCategory.laptops,
     price: 700,
 };
+
+export const MACBOOK_PRO: Product = {
+    name: 'MacBook Pro',
+    category: ProductCategory.laptops,
+    price: 1100,
+};

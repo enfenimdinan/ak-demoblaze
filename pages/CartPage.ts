@@ -13,6 +13,15 @@ export class CartPage {
         this.placeOrderButton = page.getByRole('button', { name: 'Place Order' });
     }
 
+    // returns cart items from the /viewcart response triggered by openCart
+    // so tests can check the backend state, not only the rendered rows
+    async getItems(openCart: () => Promise<void>): Promise<unknown[]> {
+        const viewCart = this.page.waitForResponse((r) => r.url().endsWith('/viewcart'));
+        await openCart();
+        const { Items } = await (await viewCart).json();
+        return Items;
+    }
+
     productRow(productName: string): Locator {
         return this.rows.filter({ has: this.page.getByRole('cell', { name: productName, exact: true }) });
     }
