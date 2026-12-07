@@ -7,11 +7,11 @@ export type OrderDetails = {
     year: string;
 };
 
-export const validOrder: OrderDetails = {
+export const validOrderDetails: OrderDetails = {
     name: 'Rich Richmond',
     country: 'US',
     city: 'Boston',
-    card: '4111111111111111',
+    card: '3455 0697 0577 920',
     month: '12',
     year: '2028',
 };

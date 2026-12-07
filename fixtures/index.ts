@@ -6,7 +6,7 @@ import { NavBar } from '../pages/NavBar';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { PlaceOrderModal } from '../pages/PlaceOrderModal';
-import { PurchaseConfirmation } from '../pages/PurchaseConfirmation';
+import { OrderConfirmationAlert } from '../pages/OrderConfirmationAlert';
 import { clearCart, loginViaApi } from '../utils/api';
 
 type Fixtures = {
@@ -16,7 +16,7 @@ type Fixtures = {
     productPage: ProductPage;
     cartPage: CartPage;
     placeOrderModal: PlaceOrderModal;
-    purchaseConfirmation: PurchaseConfirmation;
+    orderConfirmation: OrderConfirmationAlert;
     testUser: { username: string; password: string };
     emptyCart: void;
 };
@@ -28,8 +28,6 @@ type WorkerFixtures = {
 };
 
 export const test = base.extend<Fixtures, WorkerFixtures>({
-    // one API login per worker, kept in memory. The site sets tokenp_ from JS (document.cookie),
-    // not via Set-Cookie, so we put the cookie into the context ourselves
     authState: [
         async ({ browser }, use) => {
             const { username, password } = getTestUser();
@@ -73,8 +71,8 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
         await use(new PlaceOrderModal(page));
     },
 
-    purchaseConfirmation: async ({ page }, use) => {
-        await use(new PurchaseConfirmation(page));
+    orderConfirmation: async ({ page }, use) => {
+        await use(new OrderConfirmationAlert(page));
     },
 
     testUser: async ({}, use) => {

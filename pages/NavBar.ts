@@ -5,6 +5,7 @@ export class NavBar {
     readonly loginLink: Locator;
     readonly logoutLink: Locator;
     readonly welcomeUserLink: Locator;
+    readonly cartLink: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -12,9 +13,6 @@ export class NavBar {
         this.logoutLink = page.getByRole('link', { name: 'Log out' });
         // not a big fun of this selector, but will do for demo
         this.welcomeUserLink = page.locator('#nameofuser');
-    }
-
-    async openLoginModal() {
-        await this.loginLink.click();
+        this.cartLink = page.getByRole('link', { name: 'Cart', exact: true });
     }
 }

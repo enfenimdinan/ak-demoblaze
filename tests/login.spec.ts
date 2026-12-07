@@ -7,7 +7,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // so here I'm not using test suit on purpose - playwright group test by file anyway
 test('user can log in with valid credentials', async ({ homePage, navBar, loginModal, testUser }) => {
     await homePage.goto();
-    await navBar.openLoginModal();
+    await navBar.loginLink.click();
     await expect(loginModal.modalTitle).toBeVisible();
     await expect(loginModal.usernameLabel).toBeVisible();
     await expect(loginModal.passwordLabel).toBeVisible();
