@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { acceptDialog } from '../utils/dialogs';
 
 export class LoginModal {
     readonly page: Page;
@@ -22,9 +23,12 @@ export class LoginModal {
         this.passwordLabel = page.locator('#logInModal').getByText('Password:');
     }
 
-    async login(username: string, password: string) {
+    async fillLoginData(username: string, password: string) {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
-        await this.submitButton.click();
+    }
+
+    async getLoginDialogMessage(): Promise<string> {
+        return acceptDialog(this.page, () => this.submitButton.click());
     }
 }
