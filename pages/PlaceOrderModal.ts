@@ -4,7 +4,6 @@ import { OrderDetails } from '../test-data/orders';
 
 export class PlaceOrderModal {
     readonly page: Page;
-    readonly root: Locator;
     readonly title: Locator;
     readonly total: Locator;
     readonly nameInput: Locator;
@@ -15,21 +14,34 @@ export class PlaceOrderModal {
     readonly yearInput: Locator;
     readonly purchaseButton: Locator;
 
+    readonly nameTitle: Locator;
+    readonly countryTitle: Locator;
+    readonly cityTitle: Locator;
+    readonly cardTitle: Locator;
+    readonly monthTitle: Locator;
+    readonly yearTitle: Locator;
+
     constructor(page: Page) {
         this.page = page;
-        this.root = page.locator('#orderModal');
-        this.title = this.root.getByRole('heading', { name: 'Place order' });
-        this.total = this.root.locator('#totalm');
-        this.nameInput = this.root.locator('#name');
-        this.countryInput = this.root.locator('#country');
-        this.cityInput = this.root.locator('#city');
-        this.cardInput = this.root.locator('#card');
-        this.monthInput = this.root.locator('#month');
-        this.yearInput = this.root.locator('#year');
-        this.purchaseButton = this.root.getByRole('button', { name: 'Purchase' });
+        this.title = page.getByRole('heading', { name: 'Place order' });
+        this.total = page.locator('#totalm');
+        this.nameInput = page.locator('#name');
+        this.countryInput = page.locator('#country');
+        this.cityInput = page.locator('#city');
+        this.cardInput = page.locator('#card');
+        this.monthInput = page.locator('#month');
+        this.yearInput = page.locator('#year');
+        this.purchaseButton = page.getByRole('button', { name: 'Purchase' });
+
+        this.nameTitle = page.getByRole('textbox', { name: 'Name:' });
+        this.countryTitle = page.getByRole('textbox', { name: 'Country:' });
+        this.cityTitle = page.getByRole('textbox', { name: 'City:' });
+        this.cardTitle = page.getByRole('textbox', { name: 'Credit card:' });
+        this.monthTitle = page.getByRole('textbox', { name: 'Month:' });
+        this.yearTitle = page.getByRole('textbox', { name: 'Year:' });
     }
 
-    async fill(order: Partial<OrderDetails>) {
+    async fillOrderFields(order: Partial<OrderDetails>) {
         if (order.name !== undefined) await this.nameInput.fill(order.name);
         if (order.country !== undefined) await this.countryInput.fill(order.country);
         if (order.city !== undefined) await this.cityInput.fill(order.city);
@@ -38,12 +50,7 @@ export class PlaceOrderModal {
         if (order.year !== undefined) await this.yearInput.fill(order.year);
     }
 
-    async purchase() {
-        await this.purchaseButton.click();
-    }
-
-    /** clicks "Purchase" expecting the native validation alert; returns its message */
-    async purchaseExpectingAlert(): Promise<string> {
+    async getPurchaseDialogMessage(): Promise<string> {
         return acceptDialog(this.page, () => this.purchaseButton.click());
     }
 }

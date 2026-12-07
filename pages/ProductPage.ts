@@ -13,6 +13,7 @@ export class ProductPage {
 
     // I used functions like this when I have to way of getting proper locators
     // I think it's better than unstable locators
+    // cleaner option - to return each locator as function and check in test (used in other tests)
     async checkProductDetails(product: Product) {
         await expect(this.page.getByRole('heading', { name: product.name })).toBeVisible();
         await expect(this.page.getByRole('heading', { name: `$${product.price} *includes tax` })).toBeVisible();

@@ -3,10 +3,12 @@ import { ProductCategory } from '../test-data/products';
 
 export class HomePage {
     readonly page: Page;
+    readonly categoryTitle: Locator;
     readonly productCards: Locator;
 
     constructor(page: Page) {
         this.page = page;
+        this.categoryTitle = page.getByRole('link', { name: 'CATEGORIES' });
         this.productCards = page.locator('#tbodyid .card');
     }
 
@@ -14,8 +16,12 @@ export class HomePage {
         await this.page.goto('');
     }
 
+    filterSection(category: ProductCategory): Locator {
+        return this.page.getByRole('link', { name: category, exact: true });
+    }
+
     async filterByCategory(category: ProductCategory) {
-        await this.page.getByRole('link', { name: category, exact: true }).click();
+        await this.filterSection(category).click();
     }
 
     productCard(name: string): Locator {

@@ -10,6 +10,8 @@ export enum ProductCategory {
     monitors = 'Monitors',
 }
 
+// also can have each type of product here and run test for array of product with forEach
+// but not prio for essential run
 export const MACBOOK_AIR: Product = {
     name: 'MacBook air',
     category: ProductCategory.laptops,
